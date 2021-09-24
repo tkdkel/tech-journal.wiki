@@ -11,3 +11,10 @@
 * PTR- Pointer Record used to resolve IPv4 address to a name (inverse query)
 * MX- Mail Exchange used to identify the email servers for a domain
 * SRV- Service locator used to locate services such as SIP servers, Conference Servers or other services
+
+# September 24, 2021
+### Related to DHCP
+* IP address pool
+* IP allocation 
+* Uses UDP
+* Configures logging, static IP, lease time, domain names, and DNSs
