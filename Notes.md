@@ -1,9 +1,12 @@
 # September 28, 2021
-###Securing SSH from remote root access
-* Login to main user (kel) on dhcp01 and go into "sudo -i"
-* Once in sudo, enter "vi /etc/ssh/sshd_config". This opens a text editor for the sshd configuration
-* Go into editing mode and find the line that says "PermitRootLogin". Switch the "yes" at the end to "no"
-> If there is a # at the beginning of the line, remove it (# means it is commented)
+### Securing SSH from remote root access
+* Login to main user (kel) on dhcp01 and go into _sudo -i_
+* Once in sudo, enter _vi /etc/ssh/sshd_config_. This opens a text editor for the sshd configuration
+* Go into editing mode and find the line that says _PermitRootLogin_. Switch the _yes_ at the end to _no_. If there is a # at the beginning, remote it (# means it is commented)
+* Save the file and restart using _service sshd restart_
+* I created a back up user before doing all of this just in case I messed something up
+* After this was successful, I logged back in and reverted the text file
+
 
 # September 24, 2021
 ### Related to DHCP
