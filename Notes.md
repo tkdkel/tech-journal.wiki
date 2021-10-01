@@ -1,3 +1,11 @@
+# September 29, 2021
+### Linux File Permissions
+* Create new user by using the command _useradd (name)_
+* Use _groupadd (group name)_ to add a group
+* The command _usermod -aG (group) (name)_ adds a user to a group
+* Use _mkdir /(dir name)_ to make a directory
+* You can use _su - (name)_ to switch users
+
 # September 28, 2021
 ### Securing SSH from remote root access
 * Login to main user (kel) on dhcp01 and go into _sudo -i_
