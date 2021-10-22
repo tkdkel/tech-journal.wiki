@@ -1,3 +1,10 @@
+# October 22, 2021
+### UNC
+* Universal Naming Convention Path
+* Uses \\hostname - similar to drives
+* Means that connection is remote
+* Can be done via command line
+
 # September 29, 2021
 ### Linux File Permissions
 * Create new user by using the command _useradd (name)_
