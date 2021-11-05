@@ -1,6 +1,11 @@
-# October 22, 2021
-### Group Policy Mapping
-* 
+# November 5, 2021
+### What is Bash
+* Linux based, open source
+* Part of Bourne Again SHell
+* Analogous to Windows CDM
+* A Command Line Interpreter (CLI) that is meant to implement the POSIX standard
+* Written in 1989 to replace Bourne shell, which was created in 1976
+* Default shell for most nix OS, though there are others like ksh, zsh, csh, etc.
 
 # September 29, 2021
 ### Linux File Permissions
