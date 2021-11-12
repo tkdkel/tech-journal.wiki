@@ -1,3 +1,10 @@
+# November 12, 2021
+### Powershell
+* Bash has commands and PS has cmdlets 
+* PS cmdlet Syntax = Verb-Noun, like Update-Help and Get-Help | more
+* To list every cmdlet: get-command
+* Used to automate many aspects of domain administration and course delivery on cyber.local
+
 # November 5, 2021
 ### What is Bash
 * Linux based, open source
