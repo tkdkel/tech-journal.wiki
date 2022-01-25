@@ -7,4 +7,4 @@
 
 
 ## Notes
-* [SYS-255 Notes](https://github.com/tkdkel/tech-journal/wiki/Notes)
+* [SYS-255 Notes](https://github.com/tkdkel/tech-journal/wiki/SYS255 Notes)
