@@ -8,6 +8,9 @@
 * [[SEC-345]]
 * [[SEC-350]]
 
+## Projects
+* [[SEC-350 Project 2]]
+
 ## Notes
 * [[SYS-255 Notes]]
 * [[FOR-240]]
