@@ -1,5 +1,5 @@
 # Remote Access Research and Integration - Wireguard
-### Initial Setup
+## Initial Setup
 * First I had to create a firewall rule to allow Jump to access the internet. I did this using:
 ```
 configure
@@ -16,8 +16,16 @@ sudo apt install wireguard
 wg keygen | tee sprivatekey | wg pubkey > spublickey
 wg keygen | tee cprivatekey | wg pubkey > cpublickey
 ```
+> In this command the 's' stands for server and the 'c' stands for client
+
+## Wireguard Config
+* Wireguard needs to have a config file in order to function. To set this up I used the command:
+```
+sudo nano /etc/wireguard/wg0.conf
+```
+* The config file had to be set up in a certain way. The screenshot below shows how I set it up. I used [this](https://wiki.archlinux.org/title/WireGuard) documentation as a reference.
 
 
-### Issues I faced
+## Issues I faced
 * I spent about 20 minutes trying to figure out why Jump couldn't connect to the internet before realizing I didn't have a rule set up to do that...
 * Wireguard's command to generate a key is ```genkey```, _NOT_ ```keygen```.
