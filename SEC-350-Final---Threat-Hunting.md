@@ -1,0 +1,69 @@
+# Threat Actor - Fox Kitten
+[Fox Kitten](https://attack.mitre.org/groups/G0117/) is a state-sponsored threat actor that is believed to operate out of Iran. The group has been active since at least 2014 and has been linked to numerous cyber espionage campaigns against various targets, including governments, military organizations, and academic institutions.
+
+The group's motivation is believed to be political and economic espionage, as well as the theft of sensitive information that could be used to further Iran's geopolitical goals. Fox Kitten has been linked to a number of high-profile incidents, including attacks on the Israeli energy sector and the U.S. aerospace industry.
+
+In terms of TTPs, Fox Kitten is known for using a variety of techniques to gain access to their targets' networks and steal sensitive information. These include, but are not limited to:
+* Spear-phishing emails: Fox Kitten has been known to use highly customized spear-phishing emails to deliver malware to their targets. These emails often appear to be from trusted sources and contain malicious attachments or links.
+* Watering hole attacks: The group has also been known to compromise legitimate websites that are frequently visited by their targets, and use them as a means of delivering malware.
+* Exploit kits: Fox Kitten has used exploit kits to deliver malware and gain access to their targets' networks. They have been known to use the publicly available exploit kit, Metasploit, as well as their own custom-built kits.
+* Custom malware: Fox Kitten has been known to develop their own custom malware, including backdoors and remote access trojans (RATs), which are designed to evade detection and provide the attackers with persistent access to their targets' networks.
+* Social engineering: The group often employs social engineering techniques to trick their targets into clicking on malicious links or downloading malware.
+
+One specific incident attributed to Fox Kitten occurred in 2019, when the group was linked to a series of attacks on several major U.S. government agencies, including the Department of Labor and the Federal Energy Regulatory Commission. The attacks were believed to be part of a larger campaign aimed at stealing sensitive government data and intellectual property.
+
+In these attacks, Fox Kitten reportedly used a combination of spear-phishing emails and watering hole attacks to gain initial access to their targets' networks. They then deployed custom malware designed to evade detection and establish persistent access to the compromised systems.
+
+# Configuration
+## Wazuh server
+We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, accessing the ntuser.dat file, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/).
+
+### Brute Force Ruleset
+
+![image](https://user-images.githubusercontent.com/71239751/236044024-438cf1da-8d93-4f5e-9fc8-98fc2d453a59.png)
+
+This rule is under the group names sshd, local, and syslog. The MITRE ID for brute force is [T1110](https://attack.mitre.org/techniques/T1110/). The following rule was configured under ```var/ossec/etc/rules/local_rules.xml```:
+```
+<group name="local,syslog,sshd,">
+
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+  <rule id="100002" level="10" frequency="8" timeframe="120" ignore="60">
+    <if_matched_sid>100001</if_matched_sid>
+    <description>sshd: brute force trying to get access to the system.</description>
+    <same_srcip />
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+</group>
+```
+
+### Adding Users Ruleset
+
+![image](https://user-images.githubusercontent.com/71239751/236045404-7c337684-ee82-4d98-9b3b-c1566d3d64ce.png)
+
+This rule is under the group names syslog and adduser. The MITRE ID for adding a user is [T1136](https://attack.mitre.org/techniques/T1136/). The following rule was configured under ```var/ossec/etc/rules/local_rules.xml```:
+```
+<group name="syslog,adduser,"> 
+  <rule id="5902" level="8">
+    <match>^new user|^new account added</match>
+    <description>New user added to the system.</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+    <group>pci_dss_10.2.7,pci_dss_10.2.5,pci_dss_8.1.2,gpg13_4.13,gdpr_IV_35.7.d,gdpr_IV_32.2,hipaa_164.312.b,hipaa_164.312.a.2.I,hipaa_164.312.a.2.II,
+           nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.2,nist_800_53_IA.4,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+ </rule>
+</group>
+```
+
+# Sources
+[MITRE Enterprise Techniques ](https://attack.mitre.org/techniques/enterprise/)
+
