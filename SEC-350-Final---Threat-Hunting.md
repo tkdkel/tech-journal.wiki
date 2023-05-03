@@ -16,7 +16,7 @@ In these attacks, Fox Kitten reportedly used a combination of spear-phishing ema
 
 # Configuration
 ## Wazuh server
-We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, accessing the ntuser.dat file, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/).
+We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, valid credentials, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/).
 
 ### Brute Force Ruleset
 
@@ -47,7 +47,7 @@ This rule is under the group names sshd, local, and syslog. The MITRE ID for bru
 
 ### Adding Users Ruleset
 
-![image](https://user-images.githubusercontent.com/71239751/236045404-7c337684-ee82-4d98-9b3b-c1566d3d64ce.png)
+![image](https://user-images.githubusercontent.com/71239751/236047168-69f7f27e-f6f3-4dbc-b348-83b5838a3727.png)
 
 This rule is under the group names syslog and adduser. The MITRE ID for adding a user is [T1136](https://attack.mitre.org/techniques/T1136/). The following rule was configured under ```var/ossec/etc/rules/local_rules.xml```:
 ```
@@ -61,6 +61,48 @@ This rule is under the group names syslog and adduser. The MITRE ID for adding a
     <group>pci_dss_10.2.7,pci_dss_10.2.5,pci_dss_8.1.2,gpg13_4.13,gdpr_IV_35.7.d,gdpr_IV_32.2,hipaa_164.312.b,hipaa_164.312.a.2.I,hipaa_164.312.a.2.II,
            nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.2,nist_800_53_IA.4,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
  </rule>
+</group>
+```
+
+### Valid Accounts Ruleset
+
+![image](https://user-images.githubusercontent.com/71239751/236053144-ad6124c9-8eac-4830-9a3b-5c0cfbb69647.png)
+
+This rule is under the group name windows. The MITRE ID for valid accounts is [T1078](https://attack.mitre.org/techniques/T1078/). The following rule was configured under ```var/ossec/etc/rules/local_rules.xml```:
+```
+<group name="windows,">
+ <rule id="64102" level="3">
+    <if_sid>64100</if_sid>
+    <field name="win.system.eventID">^20158$</field>
+    <description>Remote access login success</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,pci_dss_10.2.5,pci_dss_8.1.5,gpg13_7.1,gpg13_7.2,gdpr_IV_35.7.d,gdpr_IV_32.2,hipaa_164.312.b,hipaa_164.312.a.1,
+    nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_AC.2,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,tsc_CC6.1,</group>
+  </rule>
+</group>
+```
+
+### Lateral Movement via SSH Ruleset
+
+![image](https://user-images.githubusercontent.com/71239751/236057719-6fec655c-b769-4bcf-a624-7e59965a53df.png)
+
+This rule is under the group names sshd and syslog. The MITRE ID for remote services is [T1021](https://attack.mitre.org/techniques/T1021/). The following rule was configured under ```var/ossec/etc/rules/local_rules.xml```:
+```
+<group name="sshd,syslog,"> 
+  <rule id="5715" level="3">
+    <if_sid>5700</if_sid>
+    <match>^Accepted|authenticated.$</match>
+    <description>sshd: authentication success.</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1021</id>
+    </mitre>
+    <group>authentication_success,pci_dss_10.2.5,gpg13_7.1,gpg13_7.2,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,
+    tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+  </rule>
 </group>
 ```
 
