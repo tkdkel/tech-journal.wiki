@@ -16,7 +16,7 @@ In these attacks, Fox Kitten reportedly used a combination of spear-phishing ema
 
 # Configuration
 ## Wazuh server
-We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, valid credentials, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/).
+We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, valid credentials, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/). 
 
 ### Brute Force Ruleset
 
@@ -105,6 +105,18 @@ This rule is under the group names sshd and syslog. The MITRE ID for remote serv
   </rule>
 </group>
 ```
+
+## MGMT01
+Mgmt01 was used to manage the Wazuh dashboard and monitor the alerts coming from mgmt02. We were able to invoke the attacks by using ssh and the remote desktop from traveler to mgmt02. These are examples of the alerts that showed up:
+
+### Brute Force
+
+![image](https://user-images.githubusercontent.com/71239751/236062504-721e37c5-dcff-4f27-87dc-d5fd5452ada2.png)
+
+### Valid Accounts
+
+![image](https://user-images.githubusercontent.com/71239751/236062889-4d2117bf-d29f-4aa5-8d1a-50bc79d11565.png)
+
 
 # Sources
 [MITRE Enterprise Techniques ](https://attack.mitre.org/techniques/enterprise/)
