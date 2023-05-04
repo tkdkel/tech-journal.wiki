@@ -117,6 +117,10 @@ Mgmt01 was used to manage the Wazuh dashboard and monitor the alerts coming from
 
 ![image](https://user-images.githubusercontent.com/71239751/236062889-4d2117bf-d29f-4aa5-8d1a-50bc79d11565.png)
 
+### User Account Created
+
+![image](https://user-images.githubusercontent.com/71239751/236077970-ccadb9af-cd6e-4f22-af0d-53ba0c215922.png)
+
 
 # Sources
 [MITRE Enterprise Techniques ](https://attack.mitre.org/techniques/enterprise/)
