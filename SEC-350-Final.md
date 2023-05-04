@@ -126,9 +126,15 @@ We used mgmt02 to simulate attacks that Fox Kitten would use. We struggled to ge
 
 # Sources
 [MITRE Enterprise Techniques ](https://attack.mitre.org/techniques/enterprise/)
+
 [MITRE Fox Kitten](https://attack.mitre.org/groups/G0117/)
+
 [Wazuh Rules Syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html)
+
 [Wazuh GitHub Ruleset List](https://github.com/wazuh/wazuh/tree/master/ruleset/rules)
+
 [Wazuh Custom Rules and Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/custom.html)
+
 [Enhancing Wazuh with MITRE](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html)
+
 [Wazuh Agent Enrollment](https://documentation.wazuh.com/current/user-manual/agent-enrollment/index.html)
