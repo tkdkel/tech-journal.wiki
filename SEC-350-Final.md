@@ -16,7 +16,7 @@ In these attacks, Fox Kitten reportedly used a combination of spear-phishing ema
 
 # Configuration
 ## Wazuh server
-We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, valid credentials, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/). 
+We used our pre-configured Wazuh server as our detection method. Not much had to be changed on this system, aside from the rules configuration. All setup documentation for the Wazuh/OSSEC agent can be found [here](https://github.com/tkdkel/tech-journal/wiki/SEC-350#wazuh). Since this was already set up, we just had to focus on changing the ruleset located under ```var/ossec/etc/rules/local_rules.xml```. While these rules are usually default in the MITRE dashboard, they wouldn't trigger sometimes so we manually added custom rules to help with that. We set the rules up to detect four of the attack methods that Fox Kitten uses: Brute forcing RPD credentials, valid credentials, adding and changing users, and lateral movement via SSH. The rulesets were configured using the MITRE ATT&CK dashboard on Wazuh, so they had to include [technique IDs](https://attack.mitre.org/techniques/enterprise/). 
 
 ### Brute Force Ruleset
 
@@ -121,7 +121,14 @@ Mgmt01 was used to manage the Wazuh dashboard and monitor the alerts coming from
 
 ![image](https://user-images.githubusercontent.com/71239751/236077970-ccadb9af-cd6e-4f22-af0d-53ba0c215922.png)
 
+# Invoking Attacks
+We used mgmt02 to simulate attacks that Fox Kitten would use. We struggled to get the exact MITRE IDs but did manage to get the alerts to show up. To get the brute force alert as well as lateral movement, we SSH'd from traveler to mgmt02 and used Remote Desktop Connection to connect. The brute force specifically required multiple password attempts being incorrect, then having one that was correct. In order to get the alert for valid accounts, all we had to do was log in correctly.
 
 # Sources
 [MITRE Enterprise Techniques ](https://attack.mitre.org/techniques/enterprise/)
-
+[MITRE Fox Kitten](https://attack.mitre.org/groups/G0117/)
+[Wazuh Rules Syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html)
+[Wazuh GitHub Ruleset List](https://github.com/wazuh/wazuh/tree/master/ruleset/rules)
+[Wazuh Custom Rules and Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/custom.html)
+[Enhancing Wazuh with MITRE](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html)
+[Wazuh Agent Enrollment](https://documentation.wazuh.com/current/user-manual/agent-enrollment/index.html)
