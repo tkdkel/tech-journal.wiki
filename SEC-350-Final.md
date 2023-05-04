@@ -138,3 +138,16 @@ We used mgmt02 to simulate attacks that Fox Kitten would use. We struggled to ge
 [Enhancing Wazuh with MITRE](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html)
 
 [Wazuh Agent Enrollment](https://documentation.wazuh.com/current/user-manual/agent-enrollment/index.html)
+
+# Work Split
+### Mark
+* Wazuh setup
+* Netcat setup
+* Agent deployment
+* Lots of troubleshooting
+
+### Kel
+* Custom rule setup
+* Documentation
+* Invoking alerts
+* Agent monitoring setup
