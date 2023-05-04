@@ -10,6 +10,7 @@
 
 ## Projects
 * [[SEC-350 Project 2]]
+* [[SEC-350 Final]]
 
 ## Notes
 * [[SYS-255 Notes]]
