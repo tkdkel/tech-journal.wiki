@@ -1,4 +1,5 @@
 # Intro to Ethical Hacking and Passive Recon (8/29)
+[Ethical code](https://www.eccouncil.org/code-of-ethics/)
 ### Types of Security Assessments
 * Vulnerability scanning/assessment
   * Identifies potential vulnerabilities
