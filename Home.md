@@ -7,6 +7,7 @@
 * [[NET-330]]
 * [[SEC-345]]
 * [[SEC-350]]
+* [[SEC-335]]
 
 ## Projects
 * [[SEC-350 Project 2]]
