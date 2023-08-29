@@ -32,3 +32,23 @@
   * Attempt to exploit vulns found in scanning phase
 * Reporting
   * Difference between attackers and testers
+### Step 1: Reconnaissance
+* Active vs passive recon
+  * Passive - open-source intelligence (OSINT), publicly available info
+  * Active- interacting directly with target (need permission if going beyond public access)
+* Goals of recon
+  * Network info (IPs, CIDR, domains)
+  * Systems (server names, IPs)
+  * Web applications
+  * Security tools (rirewalls, IDs/IPs, endpoint security)
+  * People (leadership, admins, engineers, devs, etc.)
+  * Partners (vendors, hosting providers)
+### Note on Tools
+* Trust
+  * We can be somewhat confident of tools listed in kali as well at their tool sources. These are curated by Offensive Security who enjoy a very good reputation
+  * We should be very suspicious of compiled binaries and code retrieved from the internet without a good deal of understanding of the tools and tool sources reputation
+  * A subset of the tools included with Kali are not the latest or have missing dependencies, we will see examples of this in class
+  * Kali is not likely a suitable tool for daily desktop computing, run it in a high powered VM.
+* Knowledge
+  * Arbitrary running of tools without some level of research into tool options and pitfalls and what is actually occurring on the backend is not a good approach and a recipe for a self inflicted wound
+  * Let's focus on manual techniques and the automation can come later 
